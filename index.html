@@ -6,6 +6,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Burger Game is a free browser puzzle game. Eat ingredients in the right order to stack your burger. Beat the clock, dodge the trash.">
   <title>Burger Game — Order-Stacking Puzzle</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hsskim.github.io/burger-game/">
+  <meta property="og:title" content="Burger Game — Order-Stacking Puzzle">
+  <meta property="og:description" content="Burger Game is a free browser puzzle game. Eat ingredients in the right order to stack your burger. Beat the clock, dodge the trash.">
+  <meta property="og:image" content="https://hsskim.github.io/burger-game/screenshots/title.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="840">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Burger Game — Order-Stacking Puzzle">
+  <meta name="twitter:description" content="Burger Game is a free browser puzzle game. Eat ingredients in the right order to stack your burger. Beat the clock, dodge the trash.">
+  <meta name="twitter:image" content="https://hsskim.github.io/burger-game/screenshots/title.png">
   <link rel="stylesheet" as="style" crossorigin
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>
@@ -715,13 +730,6 @@
     };
     for (const key of Object.keys(LAYER_SVGS)) IMG[key] = svgImage(LAYER_SVGS[key]);
 
-    // 파비콘(favicon) 동적 추가
-    const faviconLink = document.createElement('link');
-    faviconLink.rel = 'icon';
-    faviconLink.type = 'image/svg+xml';
-    faviconLink.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(charSvg(FACE_DEFAULT));
-    document.head.appendChild(faviconLink);
-
     // 스택 아이템 → 레이어 이미지 (재료는 코드, 함정은 trapKey)
     function layerImage(item) {
       return IMG[item.code || item.trapKey];
@@ -966,8 +974,12 @@
     function checkStaticHead() {
       const title = (document.querySelector('title') || {}).textContent;
       const desc = (document.querySelector('meta[name="description"]') || {}).content;
+      const ogTitle = (document.querySelector('meta[property="og:title"]') || {}).content;
+      const ogDesc = (document.querySelector('meta[property="og:description"]') || {}).content;
       if (title !== STRINGS.en.docTitle) console.warn('[head] 정적 <title>이 STRINGS.en.docTitle과 다르다', { title });
       if (desc !== STRINGS.en.docDesc) console.warn('[head] 정적 description이 STRINGS.en.docDesc와 다르다', { desc });
+      if (ogTitle !== STRINGS.en.docTitle) console.warn('[head] 정적 og:title이 STRINGS.en.docTitle과 다르다', { ogTitle });
+      if (ogDesc !== STRINGS.en.docDesc) console.warn('[head] 정적 og:description이 STRINGS.en.docDesc와 다르다', { ogDesc });
     }
 
     function verifyStages() {

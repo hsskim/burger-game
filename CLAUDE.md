@@ -15,6 +15,7 @@ Burger Game 개발을 위한 가이드. 상세 기획은 [prd.md](prd.md) 참조
 ## 핵심 원칙
 
 - **단일 파일 유지**: 모든 코드(HTML/CSS/JS/SVG 문자열)를 `index.html` 하나에 담는다. 라이브러리·빌드 도구·번들러 없이 브라우저에서 더블클릭으로 바로 실행된다.
+  - 예외: 검색 크롤러·SNS 링크 미리보기·모바일 홈 화면 아이콘 대응을 위해 정적 파비콘 파일(`favicon.ico`, `favicon.svg`, `favicon.png`, `apple-touch-icon.png`)은 루트에 별도 파일로 둔다.
 - **의존성 제로**: npm, CDN, 외부 스크립트 금지. 순수 브라우저 API(Canvas, localStorage)만 사용.
   - 예외: 웹폰트(Pretendard)는 CDN `<link>`로 로드한다. 오프라인에서는 시스템 sans-serif로 자연스럽게 대체된다.
 - **데이터 주도**: 스테이지는 파일 상단 상수 배열의 JSON으로 정의한다. 레벨 추가 = 배열에 항목 추가만으로 가능해야 한다. 게임 로직에 스테이지별 하드코딩 금지. 무한 모드 난이도 곡선도 `ENDLESS` 상수 하나로 조정한다.
